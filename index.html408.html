@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 • Further Speaking Practice (стр. 90–91) — 30 Игр</title>
+<style>
+  :root {
+    --card: #ffffff;
+    --ink: #22263d;
+    --muted: #56607e;
+    --primary: #ff477e;
+    --secondary: #4361ee;
+    --accent: #ff9f1c;
+    --green: #10b981;
+    --purple: #7209b7;
+    --teal: #0ea5e9;
+    --border: #e0e7ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 28%, #84fab0 68%, #8fd3f4 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 1020px;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: 0 20px 52px rgba(34, 38, 61, 0.24);
+    border: 4px solid #fff;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #ff5e7e 0%, #845ef7 50%, #339af0 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ffd166, #ff9f1c);
+    color: #1d1e2c;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 25px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.22);
+  }
+  .header p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    opacity: 0.96;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #f4f7ff;
+    border-bottom: 2px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stats-pill {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .pill {
+    background: #fff;
+    border: 2px solid #dce3fa;
+    padding: 6px 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill.stars { border-color: #ff9f1c; color: #b76900; background: #fff9eb; }
+  .pill.done { border-color: #10b981; color: #065f46; background: #ecfdf5; }
+
+  .tool-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.15s;
+    color: #fff;
+    background: var(--secondary);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.16);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .btn.pink { background: linear-gradient(135deg, #ff477e, #ff0a54); }
+  .btn.gold { background: linear-gradient(135deg, #ffd166, #ff9f1c); color: #1d1e2c; }
+  .btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn.purple { background: linear-gradient(135deg, #9b5de5, #7209b7); }
+  .btn.teal { background: linear-gradient(135deg, #00bbf9, #0284c7); }
+  .btn.gray { background: #64748b; }
+
+  /* Сетка выбора 30 игр */
+  .games-nav {
+    padding: 14px 20px;
+    background: #eef2ff;
+    border-bottom: 2px solid var(--border);
+  }
+  .games-nav-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 5px;
+  }
+  @media (max-width: 760px) {
+    .games-grid { grid-template-columns: repeat(10, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .games-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+  .g-num-btn {
+    border: 2px solid #cfd8f6;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 6px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .g-num-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: scale(1.07);
+  }
+  .g-num-btn.completed {
+    background: #d1fae5;
+    border-color: #059669;
+    color: #065f46;
+  }
+  .g-num-btn.completed.active {
+    background: #059669;
+    color: #fff;
+  }
+
+  /* Рабочая область */
+  .stage {
+    padding: 22px 26px 28px;
+    min-height: 360px;
+  }
+  .game-card {
+    background: #f8faff;
+    border: 2px solid #e0e7ff;
+    border-radius: 22px;
+    padding: 20px 22px;
+  }
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #dce3fa;
+  }
+  .game-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #341f97;
+  }
+  .topic-tag {
+    background: #ffd166;
+    color: #1d1e2c;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .game-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .prompt-banner {
+    background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 100%);
+    border: 2px solid #e9d5ff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #2e1065;
+    line-height: 1.45;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .opt-card {
+    background: #fff;
+    border: 2.5px solid #d8e0fa;
+    border-radius: 15px;
+    padding: 13px 14px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+  }
+  .opt-card:hover {
+    border-color: var(--secondary);
+    background: #f0f4ff;
+  }
+  .opt-card.correct {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #065f46 !important;
+  }
+  .opt-card.wrong {
+    background: #ffe4e6 !important;
+    border-color: #e11d48 !important;
+    color: #881337 !important;
+  }
+
+  /* Сборка диалога по порядку */
+  .seq-pool {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .seq-btn {
+    background: #eef2ff;
+    border: 2px solid #a5b4fc;
+    color: #1e1b4b;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .seq-btn:hover { background: #e0e7ff; }
+  .seq-btn.used { opacity: 0.35; pointer-events: none; }
+  .seq-box {
+    min-height: 60px;
+    background: #fff;
+    border: 2.5px dashed #818cf8;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .seq-line {
+    background: #4361ee;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 6px 12px;
+    border-radius: 9px;
+  }
+
+  /* Кафе-калькулятор по Menu со стр. 91 */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .menu-card {
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .menu-card:hover { background: #fef3c7; }
+
+  .feedback {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    min-height: 24px;
+  }
+
+  /* Модальные окна */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 28, 48, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    border: 3px solid #ffd166;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+  }
+  .cheat-group {
+    background: #f8faff;
+    border: 2px solid #dfe6fc;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .cheat-title {
+    display: inline-block;
+    background: #7209b7;
+    color: #fff;
+    font-weight: 800;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    margin-bottom: 10px;
+  }
+  .dlg-line {
+    background: #fff;
+    border: 1.5px solid #e0e7ff;
+    border-radius: 11px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dlg-line:hover { background: #fffbeb; border-color: #ff9f1c; }
+
+  /* Сертификат */
+  .cert-frame {
+    background: linear-gradient(135deg, #fffdf5 0%, #fff0d6 100%);
+    border: 6px double #ff9f1c;
+    border-radius: 20px;
+    padding: 26px;
+    text-align: center;
+  }
+  .cert-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #b7580d;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .cert-name-input {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 2px dashed #b7580d;
+    background: transparent;
+    color: #22263d;
+    padding: 4px 12px;
+    margin: 10px 0;
+    width: 280px;
+    outline: none;
+  }
+
+  /* Подарок */
+  .gift-box-big {
+    font-size: 76px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s;
+    user-select: none;
+  }
+  .gift-box-big:hover { transform: scale(1.12) rotate(-4deg); }
+  .medal-shelf {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .medal-item {
+    background: #fff9e6;
+    border: 2px solid #ff9f1c;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="badge">Spotlight 3 • Pages 90–91 • Further Speaking Practice</div>
+    <h1>🗣️ Супер-тренажёр Диалогов: 30 Игр!</h1>
+    <p>Просьбы (Making requests) • О семье (Talking about your family) • Подарки (Offering & thanking) • В кафе (Ordering food & Menu)</p>
+  </div>
+
+  <div class="top-bar">
+    <div class="stats-pill">
+      <span class="pill stars">⭐ Звёзды: <span id="starCount">0</span> / 300</span>
+      <span class="pill done">🏆 Игр пройдено: <span id="doneCount">0</span> / 30</span>
+    </div>
+    <div class="tool-btns">
+      <button class="btn purple" id="openCheatBtn">📚 Шпаргалка (RU + Диалоги)</button>
+      <button class="btn teal" id="openCafeBtn">🍔 Симулятор Кафе (Menu)</button>
+      <button class="btn gold" id="openGiftBtn">🎁 Подарок</button>
+      <button class="btn green" id="openCertBtn">🏅 Сертификат</button>
+      <button class="btn gray" id="musicBtn">🎵 Музыка: ВЫКЛ</button>
+    </div>
+  </div>
+
+  <div class="games-nav">
+    <div class="games-nav-title">Выбери игру (1 – 30):</div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+</div>
+
+<!-- Шпаргалка -->
+<div class="modal-backdrop" id="cheatModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#341f97;">📚 Шпаргалка: все диалоги и меню (стр. 90–91)</h2>
+      <button class="btn pink" onclick="closeModal('cheatModal')">✖ Закрыть</button>
+    </div>
+    <p style="margin-top:0; color:#56607e; font-size:14px;">Нажимай на любую реплику или блюдо из меню, чтобы услышать правильное английское произношение!</p>
+    <div id="cheatContent"></div>
+  </div>
+</div>
+
+<!-- Симулятор Кафе (Menu со стр. 91) -->
+<div class="modal-backdrop" id="cafeModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#0284c7;">🍔 Интерактивное Кафе по Menu (стр. 91)</h2>
+      <button class="btn pink" onclick="closeModal('cafeModal')">✖ Закрыть</button>
+    </div>
+    <p style="margin-top:0; color:#56607e; font-size:14px;">Нажимай на блюда и напитки из меню со страницы 91, чтобы собрать свой заказ, посчитать сумму в рублях и озвучить диалог с официантом!</p>
+    <div class="menu-grid" id="cafeMenuGrid"></div>
+    <div style="background:#f8faff; border:2px solid #cbd5e1; border-radius:16px; padding:14px;">
+      <div style="font-weight:800; font-size:16px; margin-bottom:6px;">🧾 Ваш заказ: <span id="cafeOrderList" style="color:#4361ee;">пока пусто</span></div>
+      <div style="font-weight:800; font-size:17px; color:#b7580d; margin-bottom:10px;">💰 Итого к оплате: <span id="cafeTotal">0</span> roubles</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn green" id="speakOrderBtn">🔊 Сказать заказ по-английски</button>
+        <button class="btn gray" id="clearOrderBtn">↺ Очистить заказ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Подарок -->
+<div class="modal-backdrop" id="giftModal">
+  <div class="modal-box" style="text-align:center;">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#b76900;">🎁 Подарок ко Дню Рождения (как у Оли на с. 90!)</h2>
+      <button class="btn pink" onclick="closeModal('giftModal')">✖ Закрыть</button>
+    </div>
+    <div id="giftBody"></div>
+  </div>
+</div>
+
+<!-- Сертификат -->
+<div class="modal-backdrop" id="certModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#065f46;">🏅 Именной сертификат</h2>
+      <button class="btn pink" onclick="closeModal('certModal')">✖ Закрыть</button>
+    </div>
+    <div class="cert-frame">
+      <div style="font-size:44px;">🌟🏆🌟</div>
+      <div class="cert-title">Сертификат Мастера Общения</div>
+      <p style="font-size:16px; margin:8px 0;">Настоящим награждается</p>
+      <input type="text" class="cert-name-input" id="studentName" placeholder="Впиши имя ученика">
+      <p style="font-size:15px; line-height:1.6; max-width:560px; margin:10px auto;">
+        за блестящее прохождение 30 интерактивных игр по теме<br>
+        <strong>«Further Speaking Practice» (Spotlight 3, стр. 90–91)</strong><br>
+        и умение вести диалоги на английском языке!
+      </p>
+      <div style="font-size:18px; font-weight:800; color:#341f97; margin:12px 0;">
+        Набрано звёзд: <span id="certStars">0</span> / 300 • Пройдено игр: <span id="certGames">0</span> / 30
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn green" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= ЗВУКОВОЙ ДВИЖОК =================
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.08) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessSfx() {
+  playTone(523.25, 0.14, 'triangle', 0.12);
+  setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.12), 110);
+  setTimeout(() => playTone(783.99, 0.24, 'triangle', 0.14), 220);
+}
+
+function playErrorSfx() {
+  playTone(220, 0.18, 'sawtooth', 0.08);
+  setTimeout(() => playTone(185, 0.24, 'sawtooth', 0.08), 140);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.className = 'btn gray';
+  } else {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    btn.className = 'btn green';
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+    let step = 0;
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(melody[step % melody.length], 0.28, 'sine', 0.035);
+      step++;
+    }, 430);
+  }
+}
+document.getElementById('musicBtn').onclick = toggleMusic;
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB';
+  u.rate = 0.88;
+  u.pitch = 1.05;
+  window.speechSynthesis.speak(u);
+}
+
+// ================= БАЗА ДАННЫХ СО СТРАНИЦ 90–91 =================
+const cheatData = [
+  {
+    title: "1. Making requests (Просьбы — стр. 90, Упр. 1)",
+    lines: [
+      { en: "A: Can I have some ice cream, please? — B: Here you are. — A: Thank you.", ru: "А: Можно мне немного мороженого, пожалуйста? — Б: Вот, возьми. — А: Спасибо." },
+      { en: "A: Can I get a pencil, please? — B: Sorry, no. — A: That's OK.", ru: "А: Можно мне взять карандаш, пожалуйста? — Б: Извини, нет. — А: Ничего страшного." },
+      { en: "A: Can I have a rubber, please? — B: Yes, here you are. — A: Thank you.", ru: "А: Можно мне ластик, пожалуйста? — Б: Да, вот, возьми. — А: Спасибо." }
+    ]
+  },
+  {
+    title: "2. Talking about your family (Разговор о семье — стр. 90, Упр. 3)",
+    lines: [
+      { en: "Matvey: Who's that?", ru: "Матвей: Кто это?" },
+      { en: "Marya: That's my mum!", ru: "Марья: Это моя мама!" },
+      { en: "Matvey: Who's the girl next to her?", ru: "Матвей: Кто эта девочка рядом с ней?" },
+      { en: "Marya: That's my sister, Olya!", ru: "Марья: Это моя сестра, Оля!" },
+      { en: "Matvey: She's very beautiful!", ru: "Матвей: Она очень красивая!" }
+    ]
+  },
+  {
+    title: "3. Offering and thanking (Подарок и благодарность — стр. 90, Упр. 5)",
+    lines: [
+      { en: "Yura: Happy Birthday to you, Olya! This is for you!", ru: "Юра: С Днём рождения тебя, Оля! Это для тебя!" },
+      { en: "Olya: Oh, how sweet! What is it?", ru: "Оля: О, как мило! Что это?" },
+      { en: "Yura: It's a doll!", ru: "Юра: Это кукла!" },
+      { en: "Olya: It's lovely! Thank you!", ru: "Оля: Она чудесная! Спасибо!" }
+    ]
+  },
+  {
+    title: "4. Ordering food & Menu (Заказ еды в кафе — стр. 91, Упр. 7–8)",
+    lines: [
+      { en: "B: Hi! Can I help you?", ru: "Б (официант): Привет! Могу я вам помочь?" },
+      { en: "A: Yes. Can I have two burgers and two lemonades, please?", ru: "А (посетитель): Да. Можно мне два бургера и два лимонада, пожалуйста?" },
+      { en: "B: Anything else?", ru: "Б: Что-нибудь ещё?" },
+      { en: "A: Yes. Can I have some chips, please?", ru: "А: Да. Можно немного картофеля фри, пожалуйста?" },
+      { en: "B: Two of chips.", ru: "Б: Две порции картофеля фри." },
+      { en: "A: How much is it?", ru: "А: Сколько это стоит?" },
+      { en: "B: That's 100 roubles.", ru: "Б: С вас 100 рублей." },
+      { en: "B: Here you are. — A: Thanks.", ru: "Б: Вот, возьмите. — А: Спасибо." },
+      { en: "Menu: Burger 45, Pizza 65, Sausages 65, Chicken 67, Rice 42, Chips 42 | Lemonade 43, Orange juice 45.50, Water 41 | Ice cream 47, Jelly 41", ru: "Меню (цены на стр. 91): Бургер 45, Пицца 65, Сосиски 65, Курица 67, Рис 42, Картофель фри 42 | Лимонад 43, Апельсиновый сок 45.50, Вода 41 | Мороженое 47, Желе 41" }
+    ]
+  }
+];
+
+// ================= 30 ИНТЕРАКТИВНЫХ ИГР ПО СТР. 90–91 =================
+const games = [
+  // Раздел 1: Making requests (Игры 1–7)
+  {
+    id: 1, topic: "Making requests (с. 90)", title: "Игра 1: Вежливая просьба в магазине",
+    desc: "Как вежливо попросить мороженое в диалоге №1 на стр. 90?",
+    type: "choice", prompt: "Can I have some ___ , please?",
+    options: ["ice cream 🍦", "pencil ✏️", "sister 👧", "doll 🪆"], answer: "ice cream 🍦"
+  },
+  {
+    id: 2, topic: "Making requests (с. 90)", title: "Игра 2: Что ответил продавец, отдавая мороженое?",
+    desc: "Выбери правильную реплику продавца (картинка B):",
+    type: "choice", prompt: "Can I have some ice cream, please?",
+    options: ["Here you are. (Вот, возьми.)", "Sorry, no. (Извини, нет.)", "At home, Miss.", "What is it?"], answer: "Here you are. (Вот, возьми.)"
+  },
+  {
+    id: 3, topic: "Making requests (с. 90)", title: "Игра 3: Если предмет дать нельзя (Диалог 2)",
+    desc: "Мальчик просит карандаш («Can I get a pencil, please?»), но его нет. Что отвечает девочка?",
+    type: "choice", prompt: "Can I get a pencil, please?",
+    options: ["Sorry, no. (Извини, нет.)", "Happy Birthday!", "That's my mum!", "How much is it?"], answer: "Sorry, no. (Извини, нет.)"
+  },
+  {
+    id: 4, topic: "Making requests (с. 90)", title: "Игра 4: Вежливая реакция на отказ",
+    desc: "Что отвечает мальчик, когда слышит «Sorry, no»?",
+    type: "choice", prompt: "— Sorry, no. — ___",
+    options: ["That's OK. (Ничего страшного.)", "It's a doll!", "She's very beautiful!", "Anything else?"], answer: "That's OK. (Ничего страшного.)"
+  },
+  {
+    id: 5, topic: "Making requests (с. 90)", title: "Игра 5: Собери диалог №3 (Просьба ластика)",
+    desc: "Нажимай на реплики в правильном порядке (сначала вопрос, затем ответ и благодарность):",
+    type: "sequence",
+    lines: [
+      "1. A: Can I have a rubber, please?",
+      "2. B: Yes, here you are.",
+      "3. A: Thank you."
+    ]
+  },
+  {
+    id: 6, topic: "Making requests (с. 90)", title: "Игра 6: Послушай просьбу и выбери картинку",
+    desc: "Нажми «🔊 Послушать реплику» и выбери, что просит герой:",
+    type: "audio", sayText: "Can I get a pencil, please?",
+    options: ["карандаш (a pencil) ✏️", "ластик (a rubber) 🧽", "мороженое (ice cream) 🍦", "куклу (a doll) 🪆"], answer: "карандаш (a pencil) ✏️"
+  },
+  {
+    id: 7, topic: "Making requests (с. 90)", title: "Игра 7: Переведи фразу «Here you are»",
+    desc: "Что означает эта частая английская фраза при передаче предмета?",
+    type: "choice", prompt: "Here you are!",
+    options: ["Вот, возьмите / Пожалуйста", "Извините, нет", "Сколько это стоит?", "С Днём рождения!"], answer: "Вот, возьмите / Пожалуйста"
+  },
+
+  // Раздел 2: Talking about your family (Игры 8–14)
+  {
+    id: 8, topic: "Talking about family (с. 90)", title: "Игра 8: Как спросить «Кто это?» на фото",
+    desc: "С какого вопроса Матвей начинает разговор с Марьей в упр. 3?",
+    type: "choice", prompt: "Matvey: ___",
+    options: ["Who's that? (Кто это?)", "What is it? (Что это?)", "How much is it?", "Can I help you?"], answer: "Who's that? (Кто это?)"
+  },
+  {
+    id: 9, topic: "Talking about family (с. 90)", title: "Игра 9: Кого первой показывает Марья на фото?",
+    desc: "«Who's that?» — Что отвечает Марья на картинке?",
+    type: "choice", prompt: "Marya: That's my ___ !",
+    options: ["mum (мама) 👩", "grandma (бабушка) 👵", "teacher (учительница) 👩‍🏫", "friend (подруга) 👧"], answer: "mum (мама) 👩"
+  },
+  {
+    id: 10, topic: "Talking about family (с. 90)", title: "Игра 10: Кто девочка рядом с мамой?",
+    desc: "Матвей спрашивает: «Who's the girl next to her?» — Кто эта девочка?",
+    type: "choice", prompt: "Marya: That's my ___ , Olya!",
+    options: ["sister (сестра) 👧", "mum (мама) 👩", "brother (брат) 👦", "grandma (бабушка) 👵"], answer: "sister (сестра) 👧"
+  },
+  {
+    id: 11, topic: "Talking about family (с. 90)", title: "Игра 11: Комплимент сестре Оле",
+    desc: "Что сказал Матвей про сестру Олю в конце диалога?",
+    type: "choice", prompt: "Matvey: She's very ___ !",
+    options: ["beautiful (красивая) ✨", "dirty (грязная) 🐾", "windy (ветреная) 💨", "shocked (в шоке) 😲"], answer: "beautiful (красивая) ✨"
+  },
+  {
+    id: 12, topic: "Talking about family (с. 90)", title: "Игра 12: Собери диалог Матвея и Марьи",
+    desc: "Расставь реплики диалога о семье по порядку:",
+    type: "sequence",
+    lines: [
+      "1. Matvey: Who's that?",
+      "2. Marya: That's my mum!",
+      "3. Matvey: Who's the girl next to her?",
+      "4. Marya: That's my sister, Olya!",
+      "5. Matvey: She's very beautiful!"
+    ]
+  },
+  {
+    id: 13, topic: "Talking about family (с. 90)", title: "Игра 13: Переведи «Who's the girl next to her?»",
+    desc: "Как переводится предлог «next to her» в вопросе Матвея?",
+    type: "choice", prompt: "Who's the girl next to her?",
+    options: ["Кто эта девочка рядом с ней?", "Где твоя сестра?", "Как зовут твою маму?", "Сколько лет Оле?"], answer: "Кто эта девочка рядом с ней?"
+  },
+  {
+    id: 14, topic: "Talking about family (с. 90)", title: "Игра 14: Аудирование — услышь комплимент",
+    desc: "Послушай фразу и выбери её точный перевод:",
+    type: "audio", sayText: "She's very beautiful!",
+    options: ["Она очень красивая!", "Это моя мама!", "Вот, возьми!", "С Днём рождения!"], answer: "Она очень красивая!"
+  },
+
+  // Раздел 3: Offering and thanking (Игры 15–20)
+  {
+    id: 15, topic: "Offering & thanking (с. 90)", title: "Игра 15: Поздравление с Днём рождения",
+    desc: "Как Юра поздравляет Олю в упр. 5 на стр. 90?",
+    type: "choice", prompt: "Yura: ___ to you, Olya! This is for you!",
+    options: ["Happy Birthday 🎉", "Good morning ☀️", "Here you are 🎁", "Anything else 🍔"], answer: "Happy Birthday 🎉"
+  },
+  {
+    id: 16, topic: "Offering & thanking (с. 90)", title: "Игра 16: Реакция Оли на подарок",
+    desc: "Что воскликнула Оля, когда Юра протянул ей коробку?",
+    type: "choice", prompt: "Olya: Oh, how ___ ! What is it?",
+    options: ["sweet (мило) 🥰", "dark (темно) 🌑", "fast (быстро) ⚡", "dirty (грязно) 🐾"], answer: "sweet (мило) 🥰"
+  },
+  {
+    id: 17, topic: "Offering & thanking (с. 90)", title: "Игра 17: Что Юра подарил Оле?",
+    desc: "Что оказалось внутри подарочной коробки?",
+    type: "choice", prompt: "Yura: It's a ___ !",
+    options: ["doll (кукла) 🪆", "toy soldier (солдатик) 💂", "teddy bear (мишка) 🧸", "black hat (чёрная шляпа) 🎩"], answer: "doll (кукла) 🪆"
+  },
+  {
+    id: 18, topic: "Offering & thanking (с. 90)", title: "Игра 18: Как Оля поблагодарила Юру?",
+    desc: "Выбери последнюю реплику Оли из упр. 5:",
+    type: "choice", prompt: "Olya: It's ___ ! Thank you!",
+    options: ["lovely (чудесная / прелестная) 💖", "sorry (извини) 🙏", "hungry (голодная) 🍽️", "windy (ветреная) 🌬️"], answer: "lovely (чудесная / прелестная) 💖"
+  },
+  {
+    id: 19, topic: "Offering & thanking (с. 90)", title: "Игра 19: Собери диалог про День рождения",
+    desc: "Нажимай на реплики Юры и Оли по порядку:",
+    type: "sequence",
+    lines: [
+      "1. Yura: Happy Birthday to you, Olya! This is for you!",
+      "2. Olya: Oh, how sweet! What is it?",
+      "3. Yura: It's a doll!",
+      "4. Olya: It's lovely! Thank you!"
+    ]
+  },
+  {
+    id: 20, topic: "Offering & thanking (с. 90)", title: "Игра 20: Послушай и угадай подарок",
+    desc: "Нажми «🔊 Послушать реплику» и выбери правильный перевод:",
+    type: "audio", sayText: "This is for you! It's a doll!",
+    options: ["Это для тебя! Это кукла!", "Можно мне немного мороженого?", "Кто эта девочка рядом с ней?", "Сколько это стоит?"], answer: "Это для тебя! Это кукла!"
+  },
+
+  // Раздел 4: Ordering food & Menu (Игры 21–30)
+  {
+    id: 21, topic: "Ordering food (с. 91)", title: "Игра 21: Приветствие официанта в кафе",
+    desc: "С какой фразы официант начинает разговор в упр. 7 на стр. 91?",
+    type: "choice", prompt: "B: Hi! Can I ___ you?",
+    options: ["help (помочь) 🤝", "march (маршировать) 💂", "shake (трясти) 👋", "hide (прятаться) 🙈"], answer: "help (помочь) 🤝"
+  },
+  {
+    id: 22, topic: "Ordering food (с. 91)", title: "Игра 22: Первый заказ посетителя",
+    desc: "Что заказал посетитель сначала: «Can I have two burgers and two ..., please?»",
+    type: "choice", prompt: "two burgers and two ___ , please?",
+    options: ["lemonades (лимонада) 🍋", "pizzas (пиццы) 🍕", "jellies (желе) 🍮", "apples (яблока) 🍎"], answer: "lemonades (лимонада) 🍋"
+  },
+  {
+    id: 23, topic: "Ordering food (с. 91)", title: "Игра 23: Вопрос официанта «Что-нибудь ещё?»",
+    desc: "Как по-английски спросить «Что-нибудь ещё?» в кафе?",
+    type: "choice", prompt: "Официант: ___",
+    options: ["Anything else?", "Who's that?", "What is it?", "Where's your blazer?"], answer: "Anything else?"
+  },
+  {
+    id: 24, topic: "Ordering food (с. 91)", title: "Игра 24: Что ещё попросил посетитель?",
+    desc: "«Yes. Can I have some ..., please?» — «Two of ...»",
+    type: "choice", prompt: "Can I have some ___ , please?",
+    options: ["chips (картофеля фри) 🍟", "rice (риса) 🍚", "water (воды) 💧", "chicken (курицы) 🍗"], answer: "chips (картофеля фри) 🍟"
+  },
+  {
+    id: 25, topic: "Ordering food (с. 91)", title: "Игра 25: Как спросить «Сколько это стоит?»",
+    desc: "Выбери правильный вопрос о цене заказа на стр. 91:",
+    type: "choice", prompt: "Посетитель: ___",
+    options: ["How much is it?", "How old are you?", "What's your name?", "Can I get a pencil?"], answer: "How much is it?"
+  },
+  {
+    id: 26, topic: "Ordering food (с. 91)", title: "Игра 26: Сколько стоил заказ в диалоге №7?",
+    desc: "Что ответил официант на вопрос «How much is it?»",
+    type: "choice", prompt: "B: That's ___ roubles.",
+    options: ["100", "45", "65", "41"], answer: "100"
+  },
+  {
+    id: 27, topic: "Menu со стр. 91", title: "Игра 27: Работа с Menu — сколько стоит Pizza?",
+    desc: "Посмотри в Menu на стр. 91 (или в Шпаргалку): какая цена у Pizza и Sausages?",
+    type: "choice", prompt: "Pizza / Sausages в Menu (стр. 91):",
+    options: ["65", "45", "67", "42"], answer: "65"
+  },
+  {
+    id: 28, topic: "Menu со стр. 91", title: "Игра 28: Что относится к Desserts (Десертам)?",
+    desc: "В Menu на стр. 91 в разделе Desserts два блюда: Ice cream и ...",
+    type: "choice", prompt: "Desserts: Ice cream (47) и ___ (41)",
+    options: ["Jelly (желе) 🍮", "Water (вода) 💧", "Rice (рис) 🍚", "Chicken (курица) 🍗"], answer: "Jelly (желе) 🍮"
+  },
+  {
+    id: 29, topic: "Menu со стр. 91", title: "Игра 29: Посчитай заказ по Menu (стр. 91)!",
+    desc: "Посетитель заказал 1 Burger (45) и 1 Water (41). Сколько всего рублей (45 + 41)?",
+    type: "choice", prompt: "Burger (45) + Water (41) = ?",
+    options: ["86 roubles", "90 roubles", "76 roubles", "100 roubles"], answer: "86 roubles"
+  },
+  {
+    id: 30, topic: "Супер-финал!", title: "Игра 30: Собери весь диалог в кафе (стр. 91)",
+    desc: "Расставь главные реплики диалога «Ordering food» по порядку:",
+    type: "sequence",
+    lines: [
+      "1. B: Hi! Can I help you?",
+      "2. A: Yes. Can I have two burgers and two lemonades, please?",
+      "3. B: Anything else?",
+      "4. A: Yes. Can I have some chips, please?",
+      "5. A: How much is it? — B: That's 100 roubles."
+    ]
+  }
+];
+
+let currentGameIdx = 0;
+let completedGames = new Set();
+let stars = 0;
+
+function addReward(gameId) {
+  if (!completedGames.has(gameId)) {
+    completedGames.add(gameId);
+    stars += 10;
+    document.getElementById('starCount').textContent = stars;
+    document.getElementById('doneCount').textContent = completedGames.size;
+  }
+  playSuccessSfx();
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('gamesGrid');
+  grid.innerHTML = '';
+  games.forEach((g, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'g-num-btn' +
+      (idx === currentGameIdx ? ' active' : '') +
+      (completedGames.has(g.id) ? ' completed' : '');
+    btn.textContent = completedGames.has(g.id) ? `${g.id}✓` : g.id;
+    btn.onclick = () => {
+      currentGameIdx = idx;
+      renderGrid();
+      renderGame();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function renderGame() {
+  const g = games[currentGameIdx];
+  const stage = document.getElementById('stage');
+
+  let html = `
+    <div class="game-card">
+      <div class="game-header">
+        <div class="game-title">${g.title}</div>
+        <span class="topic-tag">${g.topic}</span>
+      </div>
+      <div class="game-desc">${g.desc}</div>
+  `;
+
+  if (g.type === 'choice' || g.type === 'audio') {
+    html += `<div class="prompt-banner">${g.prompt || 'Послушай реплику и выбери ответ:'}`;
+    if (g.type === 'audio') {
+      html += `<div style="margin-top:10px;"><button class="btn pink" onclick="speak(\`${g.sayText}\`)">🔊 Послушать реплику</button></div>`;
+    } else {
+      const cleanEn = g.prompt.replace(/___/g, '').replace(/[^a-zA-Z\s',.!?-]/g, '').trim();
+      if (cleanEn.length > 3) {
+        html += `<div style="margin-top:8px;"><button class="btn" style="font-size:12px; padding:5px 10px;" onclick="speak(\`${cleanEn}\`)">🔊 Озвучить фразу</button></div>`;
+      }
+    }
+    html += `</div><div class="options-grid" id="optsBox"></div>`;
+  } else if (g.type === 'sequence') {
+    html += `
+      <div class="seq-pool" id="seqPool"></div>
+      <div class="seq-box" id="seqBox"><span style="color:#94a3b8; font-size:14px;">Нажимай на реплики сверху в правильном порядке...</span></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn green" id="checkSeqBtn">✅ Проверить диалог</button>
+        <button class="btn gray" id="resetSeqBtn">↺ Сбросить</button>
+      </div>
+    `;
+  }
+
+  html += `
+      <div class="feedback" id="gameFeedback"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:18px; flex-wrap:wrap; gap:8px;">
+        <button class="btn gray" ${currentGameIdx === 0 ? 'disabled' : ''} onclick="prevGame()">⬅️ Предыдущая игра</button>
+        <button class="btn pink" onclick="nextGame()">${currentGameIdx === games.length - 1 ? '🏅 Открыть сертификат' : 'Следующая игра ➡️'}</button>
+      </div>
+    </div>
+  `;
+
+  stage.innerHTML = html;
+
+  if (g.type === 'choice' || g.type === 'audio') {
+    const box = document.getElementById('optsBox');
+    g.options.forEach(opt => {
+      const card = document.createElement('div');
+      card.className = 'opt-card';
+      card.textContent = opt;
+      card.onclick = () => {
+        const fb = document.getElementById('gameFeedback');
+        const cleanSpeak = opt.replace(/\([^)]*\)/g, '').replace(/[^\w\s',.!?-]/g, '').trim();
+        if (cleanSpeak && !/^\d+$/.test(cleanSpeak)) speak(cleanSpeak);
+
+        if (opt === g.answer) {
+          card.classList.add('correct');
+          fb.style.color = '#065f46';
+          fb.textContent = '🎉 Молодец! Правильно! +10 звёзд!';
+          addReward(g.id);
+        } else {
+          card.classList.add('wrong');
+          fb.style.color = '#e11d48';
+          fb.textContent = '❌ Попробуй ещё раз! Подсказка есть в Шпаргалке (RU + Диалоги).';
+          playErrorSfx();
+        }
+      };
+      box.appendChild(card);
+    });
+    if (g.type === 'audio') {
+      setTimeout(() => speak(g.sayText), 250);
+    }
+  } else if (g.type === 'sequence') {
+    const pool = document.getElementById('seqPool');
+    const box = document.getElementById('seqBox');
+    const shuffled = [...g.lines].sort(() => Math.random() - 0.5);
+    let picked = [];
+
+    function renderSeq() {
+      pool.innerHTML = '';
+      shuffled.forEach(line => {
+        const cleanText = line.replace(/^\d+\.\s*/, '');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seq-btn' + (picked.includes(line) ? ' used' : '');
+        b.textContent = cleanText + ' 🔊';
+        b.onclick = () => {
+          speak(cleanText.replace(/^[A-Za-z]+:\s*/, ''));
+          picked.push(line);
+          renderSeq();
+        };
+        pool.appendChild(b);
+      });
+
+      if (picked.length === 0) {
+        box.innerHTML = '<span style="color:#94a3b8; font-size:14px;">Нажимай на реплики сверху в правильном порядке...</span>';
+      } else {
+        box.innerHTML = picked.map((l, idx) => `<div class="seq-line">${idx + 1}. ${l.replace(/^\d+\.\s*/, '')}</div>`).join('');
+      }
+    }
+    renderSeq();
+
+    document.getElementById('resetSeqBtn').onclick = () => {
+      picked = [];
+      document.getElementById('gameFeedback').textContent = '';
+      renderSeq();
+    };
+
+    document.getElementById('checkSeqBtn').onclick = () => {
+      const fb = document.getElementById('gameFeedback');
+      if (picked.length < g.lines.length) {
+        fb.style.color = '#e11d48';
+        fb.textContent = 'Выбери все реплики диалога сверху!';
+        playErrorSfx();
+        return;
+      }
+      const isOk = picked.every((val, idx) => val === g.lines[idx]);
+      if (isOk) {
+        fb.style.color = '#065f46';
+        fb.textContent = '🎉 Отлично! Диалог собран в правильном порядке! +10 звёзд!';
+        addReward(g.id);
+      } else {
+        fb.style.color = '#e11d48';
+        fb.textContent = '❌ Порядок реплик перепутан! Нажми «Сбросить» и попробуй снова.';
+        playErrorSfx();
+      }
+    };
+  }
+}
+
+function prevGame() {
+  if (currentGameIdx > 0) {
+    currentGameIdx--;
+    renderGrid();
+    renderGame();
+  }
+}
+
+function nextGame() {
+  if (currentGameIdx < games.length - 1) {
+    currentGameIdx++;
+    renderGrid();
+    renderGame();
+  } else {
+    openCert();
+  }
+}
+
+// ================= МОДАЛЬНЫЕ ОКНА =================
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.getElementById('openCheatBtn').onclick = () => {
+  const box = document.getElementById('cheatContent');
+  box.innerHTML = '';
+  cheatData.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'cheat-group';
+    let linesHtml = '';
+    sec.lines.forEach(l => {
+      linesHtml += `
+        <div class="dlg-line" onclick="speak(\`${l.en.replace(/[A-Za-z]+:\s*/g, '')}\`)">
+          <span style="font-weight:800; color:#22263d;">${l.en}</span>
+          <span style="color:#56607e; font-size:13.5px;">${l.ru} 🔊</span>
+        </div>
+      `;
+    });
+    div.innerHTML = `<div class="cheat-title">${sec.title}</div>${linesHtml}`;
+    box.appendChild(div);
+  });
+  document.getElementById('cheatModal').classList.add('open');
+};
+
+// Симулятор Кафе (Menu со стр. 91)
+const menuItems = [
+  { name: "Burger", ru: "Бургер", price: 45, icon: "🍔" },
+  { name: "Pizza", ru: "Пицца", price: 65, icon: "🍕" },
+  { name: "Sausages", ru: "Сосиски", price: 65, icon: "🌭" },
+  { name: "Chicken", ru: "Курица", price: 67, icon: "🍗" },
+  { name: "Rice", ru: "Рис", price: 42, icon: "🍚" },
+  { name: "Chips", ru: "Картофель фри", price: 42, icon: "🍟" },
+  { name: "Lemonade", ru: "Лимонад", price: 43, icon: "🍋" },
+  { name: "Orange juice", ru: "Апельсиновый сок", price: 45.5, icon: "🧃" },
+  { name: "Water", ru: "Вода", price: 41, icon: "💧" },
+  { name: "Ice cream", ru: "Мороженое", price: 47, icon: "🍦" },
+  { name: "Jelly", ru: "Желе", price: 41, icon: "🍮" }
+];
+let cafeCart = [];
+
+function updateCafeUI() {
+  const listEl = document.getElementById('cafeOrderList');
+  const totalEl = document.getElementById('cafeTotal');
+  if (cafeCart.length === 0) {
+    listEl.textContent = 'пока пусто (нажми на блюдо выше)';
+    totalEl.textContent = '0';
+  } else {
+    listEl.textContent = cafeCart.map(i => `${i.icon} ${i.name}`).join(', ');
+    const sum = cafeCart.reduce((acc, i) => acc + i.price, 0);
+    totalEl.textContent = Number.isInteger(sum) ? sum : sum.toFixed(2);
+  }
+}
+
+document.getElementById('openCafeBtn').onclick = () => {
+  const grid = document.getElementById('cafeMenuGrid');
+  grid.innerHTML = '';
+  menuItems.forEach(item => {
+    const c = document.createElement('div');
+    c.className = 'menu-card';
+    c.innerHTML = `<span>${item.icon} ${item.name} <small style="color:#64748b;">(${item.ru})</small></span><span style="color:#b7580d;">${item.price}</span>`;
+    c.onclick = () => {
+      cafeCart.push(item);
+      speak(item.name);
+      updateCafeUI();
+    };
+    grid.appendChild(c);
+  });
+  updateCafeUI();
+  document.getElementById('cafeModal').classList.add('open');
+};
+
+document.getElementById('clearOrderBtn').onclick = () => {
+  cafeCart = [];
+  updateCafeUI();
+};
+document.getElementById('speakOrderBtn').onclick = () => {
+  if (cafeCart.length === 0) {
+    speak("Hi! Can I help you?");
+    return;
+  }
+  const names = cafeCart.map(i => i.name.toLowerCase()).join(', ');
+  const sum = cafeCart.reduce((acc, i) => acc + i.price, 0);
+  speak(`Can I have ${names}, please? How much is it? That's ${sum} roubles.`);
+};
+
+// Подарок
+document.getElementById('openGiftBtn').onclick = () => {
+  const body = document.getElementById('giftBody');
+  const unlocked = completedGames.size >= 6;
+  body.innerHTML = `
+    <p style="font-size:15px; color:#56607e;">
+      Пройди хотя бы <strong>6 игр</strong> (набери 60 звёзд), чтобы открыть праздничный подарок, как у Оли на стр. 90!
+    </p>
+    <div class="gift-box-big" id="giftEmoji">${unlocked ? '🎁' : '🔒'}</div>
+    <div id="giftReveal" style="margin-top:12px; font-size:17px; font-weight:800; color:#341f97;">
+      ${unlocked ? '👆 Нажми на коробку с подарком, чтобы открыть!' : `Пока набрано ${stars} / 60 звёзд. Продолжай играть!`}
+    </div>
+    <div class="medal-shelf">
+      ${completedGames.size >= 1 ? '<div class="medal-item">🥉 Значок вежливости (1 игра)</div>' : ''}
+      ${completedGames.size >= 6 ? '<div class="medal-item">🥈 Орден Дружбы (6 игр)</div>' : ''}
+      ${completedGames.size >= 15 ? '<div class="medal-item">🥇 Медаль Лучшего Собеседника (15 игр)</div>' : ''}
+      ${completedGames.size >= 30 ? '<div class="medal-item">👑 Корона Мастера Диалогов (30 игр)</div>' : ''}
+    </div>
+  `;
+  if (unlocked) {
+    document.getElementById('giftEmoji').onclick = function() {
+      this.textContent = '🪆✨🎂✨🏆';
+      playSuccessSfx();
+      speak("Happy Birthday to you! This is for you! It's a lovely doll!");
+      document.getElementById('giftReveal').innerHTML =
+        '🎉 Сюрприз! Твой подарок — <strong>Прекрасная Кукла</strong> и <strong>Праздничный Торт</strong>! («It's lovely! Thank you!») ';
+    };
+  }
+  document.getElementById('giftModal').classList.add('open');
+};
+
+function openCert() {
+  document.getElementById('certStars').textContent = stars;
+  document.getElementById('certGames').textContent = completedGames.size;
+  document.getElementById('certModal').classList.add('open');
+}
+document.getElementById('openCertBtn').onclick = openCert;
+
+renderGrid();
+renderGame();
+</script>
+</body>
+</html>
